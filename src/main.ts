@@ -1,11 +1,12 @@
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { Logger as PinoLogger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import type { AppEnvironment } from './config/environment';
+import { createOpenApiDocument } from './openapi/openapi-document';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
@@ -28,21 +29,15 @@ async function bootstrap() {
   );
 
   if (config.get('SWAGGER_ENABLED', { infer: true })) {
-    const swaggerConfig = new DocumentBuilder()
-      .setTitle('SnipBook API')
-      .setDescription('Versioned API contract for the SnipBook platform.')
-      .setVersion('1.0')
-      .addBearerAuth()
-      .build();
-    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    const document = createOpenApiDocument(app);
     SwaggerModule.setup('docs', app, document, {
       jsonDocumentUrl: 'docs-json',
     });
   }
 
   const port = config.get('PORT', { infer: true });
-  await app.listen(port);
-  Logger.log(`SnipBook API listening on port ${port}`, 'Bootstrap');
+  await app.listen(port, '0.0.0.0');
+  Logger.log(`SnipBook API listening on 0.0.0.0:${port}`, 'Bootstrap');
 }
 
 void bootstrap();

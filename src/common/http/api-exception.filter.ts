@@ -34,17 +34,25 @@ export class ApiExceptionFilter {
         : HttpStatus.INTERNAL_SERVER_ERROR;
     const exceptionResponse =
       exception instanceof HttpException ? exception.getResponse() : undefined;
-    const details =
-      typeof exceptionResponse === 'object' ? exceptionResponse : undefined;
+    const structured =
+      typeof exceptionResponse === 'object' && exceptionResponse !== null
+        ? (exceptionResponse as Record<string, unknown>)
+        : undefined;
+    const customCode =
+      typeof structured?.code === 'string' ? structured.code : undefined;
+    const customMessage =
+      typeof structured?.message === 'string' ? structured.message : undefined;
+    const details = customCode ? structured?.details : structured;
 
     const body: ApiFailure = {
       success: false,
       error: {
-        code: errorCodes[status] ?? 'INTERNAL_ERROR',
+        code: customCode ?? errorCodes[status] ?? 'INTERNAL_ERROR',
         message:
-          status === 500
+          customMessage ??
+          (status === 500
             ? 'An unexpected error occurred.'
-            : 'The request could not be completed.',
+            : 'The request could not be completed.'),
         ...(details ? { details } : {}),
       },
       requestId: request.id,

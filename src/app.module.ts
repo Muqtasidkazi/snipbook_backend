@@ -11,6 +11,10 @@ import { validateEnvironment } from './config/environment';
 import type { AppEnvironment } from './config/environment';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { IdentityModule } from './modules/identity/identity.module';
+import { MarketplaceModule } from './modules/marketplace/marketplace.module';
+import { AvailabilityModule } from './modules/availability/availability.module';
+import { BookingModule } from './modules/bookings/booking.module';
 
 const requestIdPattern = /^[A-Za-z0-9._:-]{1,128}$/;
 
@@ -47,6 +51,10 @@ function resolveRequestId(
               'req.headers.cookie',
               'req.body.password',
               'req.body.otp',
+              'req.body.code',
+              'req.body.newPassword',
+              'req.body.resetToken',
+              'req.body.verificationToken',
               'req.body.accessToken',
               'req.body.refreshToken',
             ],
@@ -62,6 +70,10 @@ function resolveRequestId(
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]),
     DatabaseModule,
     HealthModule,
+    IdentityModule,
+    MarketplaceModule,
+    AvailabilityModule,
+    BookingModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

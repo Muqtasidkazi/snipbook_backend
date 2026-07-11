@@ -122,6 +122,635 @@
         "summary": "Service readiness",
         "tags": ["health"]
       }
+    },
+    "/api/v1/auth/customers/register": {
+      "post": {
+        "operationId": "registerCustomer",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerRegistrationRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OtpChallengeDto" }
+              }
+            }
+          }
+        },
+        "summary": "Register a customer",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/otp/request": {
+      "post": {
+        "operationId": "requestOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RequestOtpDto" }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OtpChallengeDto" }
+              }
+            }
+          }
+        },
+        "summary": "Request an OTP challenge",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/otp/verify": {
+      "post": {
+        "operationId": "verifyOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/VerifyOtpRequestDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OtpVerificationDto" }
+              }
+            }
+          }
+        },
+        "summary": "Verify an OTP challenge",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/sessions/password": {
+      "post": {
+        "operationId": "createPasswordSession",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginRequestDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthSessionDto" }
+              }
+            }
+          }
+        },
+        "summary": "Log in with password",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/sessions/otp": {
+      "post": {
+        "operationId": "createOtpSession",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/OtpSessionRequestDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthSessionDto" }
+              }
+            }
+          }
+        },
+        "summary": "Exchange verified OTP",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/sessions/refresh": {
+      "post": {
+        "operationId": "refreshSession",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshSessionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthSessionDto" }
+              }
+            }
+          }
+        },
+        "summary": "Rotate a refresh token",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/sessions/current": {
+      "delete": {
+        "operationId": "logout",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LogoutRequestDto" }
+            }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "Revoke current or all sessions",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "getCurrentSession",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SessionMetadataDto" }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Get current user and roles",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "forgotPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OtpChallengeDto" }
+              }
+            }
+          }
+        },
+        "summary": "Request password recovery",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/auth/password/reset": {
+      "post": {
+        "operationId": "resetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequestDto"
+              }
+            }
+          }
+        },
+        "responses": { "204": { "description": "" } },
+        "summary": "Reset a verified password",
+        "tags": ["authentication"]
+      }
+    },
+    "/api/v1/owner-onboarding": {
+      "post": {
+        "operationId": "createOwnerOnboarding",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerOnboardingRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerOnboardingReceiptDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Request owner onboarding",
+        "tags": ["owner-onboarding"]
+      }
+    },
+    "/api/v1/marketplace/stores": {
+      "get": {
+        "operationId": "discoverStores",
+        "parameters": [
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "schema": { "example": "Mumbai", "type": "string" }
+          },
+          {
+            "name": "area",
+            "required": false,
+            "in": "query",
+            "schema": { "example": "Bandra", "type": "string" }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": { "example": "fade", "type": "string" }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": { "example": "barbershop", "type": "string" }
+          },
+          {
+            "name": "minRating",
+            "required": false,
+            "in": "query",
+            "schema": { "example": 4, "type": "number" }
+          },
+          {
+            "name": "latitude",
+            "required": false,
+            "in": "query",
+            "schema": { "example": 19.0596, "type": "number" }
+          },
+          {
+            "name": "longitude",
+            "required": false,
+            "in": "query",
+            "schema": { "example": 72.8295, "type": "number" }
+          },
+          {
+            "name": "radiusKm",
+            "required": false,
+            "in": "query",
+            "schema": { "default": 10, "example": 10, "type": "number" }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["recommended", "rating", "distance"]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": { "default": 10, "type": "number" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StorePageDto" }
+              }
+            }
+          },
+          "400": { "description": "Invalid or incomplete location filters." }
+        },
+        "summary": "Discover active salons",
+        "tags": ["marketplace"]
+      }
+    },
+    "/api/v1/marketplace/stores/{idOrSlug}": {
+      "get": {
+        "operationId": "getStoreDetail",
+        "parameters": [
+          {
+            "name": "idOrSlug",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/StoreDetailDto" }
+              }
+            }
+          },
+          "404": { "description": "Salon does not exist or is inactive." }
+        },
+        "summary": "Get salon services and barbers",
+        "tags": ["marketplace"]
+      }
+    },
+    "/api/v1/marketplace/stores/{idOrSlug}/barbers/{barberId}": {
+      "get": {
+        "operationId": "getBarberDetail",
+        "parameters": [
+          {
+            "name": "idOrSlug",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "barberId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BarberDto" }
+              }
+            }
+          },
+          "404": {
+            "description": "Salon or barber profile does not exist or is inactive."
+          }
+        },
+        "summary": "Get an active barber profile for a salon",
+        "tags": ["marketplace"]
+      }
+    },
+    "/api/v1/availability/stores/{storeIdOrSlug}/slots": {
+      "get": {
+        "operationId": "getStoreAvailability",
+        "parameters": [
+          {
+            "name": "storeIdOrSlug",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "serviceId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "665f25d5cf39f40cb839c112",
+              "type": "string"
+            }
+          },
+          {
+            "name": "barberId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "665f25d5cf39f40cb839c118",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": true,
+            "in": "query",
+            "description": "Salon-local calendar date.",
+            "schema": { "example": "2026-07-08", "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AvailabilityDayDto" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid date, service, barber, or booking horizon."
+          },
+          "404": {
+            "description": "Salon resources or barber schedule not found."
+          }
+        },
+        "summary": "Get bookable slots for a salon service and barber",
+        "tags": ["availability"]
+      }
+    },
+    "/api/v1/bookings/me": {
+      "get": {
+        "operationId": "listMyBookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/BookingDto" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "List bookings for the authenticated customer",
+        "tags": ["bookings"]
+      }
+    },
+    "/api/v1/bookings": {
+      "post": {
+        "operationId": "createBooking",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateBookingDto" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookingDto" }
+              }
+            }
+          },
+          "409": { "description": "The selected slot is no longer available." }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Create a customer booking request pending salon approval",
+        "tags": ["bookings"]
+      }
+    },
+    "/api/v1/bookings/{bookingId}/approve": {
+      "post": {
+        "operationId": "approveBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookingDto" }
+              }
+            }
+          },
+          "409": { "description": "The booking is not pending salon approval." }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Approve a pending booking request",
+        "tags": ["bookings"]
+      }
+    },
+    "/api/v1/bookings/{bookingId}/reject": {
+      "post": {
+        "operationId": "rejectBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RejectBookingDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookingDto" }
+              }
+            }
+          },
+          "409": { "description": "The booking is not pending salon approval." }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Reject a pending booking request and release its slot claim",
+        "tags": ["bookings"]
+      }
+    },
+    "/api/v1/bookings/{bookingId}/cancel": {
+      "post": {
+        "operationId": "cancelBooking",
+        "parameters": [
+          {
+            "name": "bookingId",
+            "required": true,
+            "in": "path",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CancelBookingDto" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/BookingDto" }
+              }
+            }
+          },
+          "409": {
+            "description": "The booking cannot be cancelled or the cancellation window closed."
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "Cancel an own pending or confirmed booking request",
+        "tags": ["bookings"]
+      }
     }
   },
   "info": {
@@ -136,6 +765,627 @@
     "securitySchemes": {
       "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" }
     },
-    "schemas": {}
+    "schemas": {
+      "CustomerRegistrationRequestDto": {
+        "type": "object",
+        "properties": {
+          "displayName": { "type": "string", "example": "Aarav Sharma" },
+          "phone": { "type": "string", "example": "+919876543210" },
+          "email": { "type": "string", "example": "aarav@example.com" },
+          "password": { "type": "string", "minLength": 10, "writeOnly": true },
+          "acceptedTermsVersion": { "type": "string", "example": "2026-06-01" }
+        },
+        "required": ["displayName", "phone", "password", "acceptedTermsVersion"]
+      },
+      "OtpChallengeDto": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "example": "665f18c8b9ad92731c05e104"
+          },
+          "expiresAt": { "type": "string", "format": "date-time" },
+          "resendAvailableAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["challengeId", "expiresAt", "resendAvailableAt"]
+      },
+      "IdentityDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["email", "phone"],
+            "example": "phone"
+          },
+          "value": {
+            "type": "string",
+            "description": "Normalized email address or E.164 phone number.",
+            "example": "+919876543210"
+          }
+        },
+        "required": ["type", "value"]
+      },
+      "RequestOtpDto": {
+        "type": "object",
+        "properties": {
+          "identity": { "$ref": "#/components/schemas/IdentityDto" },
+          "channel": {
+            "type": "string",
+            "enum": ["email", "sms"],
+            "example": "sms"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "registration",
+              "login",
+              "password_reset",
+              "change_identity"
+            ],
+            "example": "registration"
+          }
+        },
+        "required": ["identity", "channel", "purpose"]
+      },
+      "VerifyOtpRequestDto": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "example": "665f18c8b9ad92731c05e104"
+          },
+          "code": {
+            "type": "string",
+            "example": "123456",
+            "minLength": 6,
+            "maxLength": 6,
+            "writeOnly": true
+          }
+        },
+        "required": ["challengeId", "code"]
+      },
+      "OtpVerificationDto": {
+        "type": "object",
+        "properties": {
+          "verified": { "type": "boolean", "example": true },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "registration",
+              "login",
+              "password_reset",
+              "change_identity"
+            ]
+          },
+          "verificationToken": {
+            "type": "string",
+            "description": "Short-lived, single-use authorization for the OTP purpose.",
+            "writeOnly": true
+          },
+          "expiresAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["verified", "purpose", "verificationToken", "expiresAt"]
+      },
+      "LoginRequestDto": {
+        "type": "object",
+        "properties": {
+          "identity": { "$ref": "#/components/schemas/IdentityDto" },
+          "password": { "type": "string", "minLength": 10, "writeOnly": true },
+          "deviceId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["identity", "password", "deviceId"]
+      },
+      "UserSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "665f18c8b9ad92731c05e101" },
+          "displayName": { "type": "string", "example": "Aarav Sharma" },
+          "status": {
+            "type": "string",
+            "enum": ["pending_verification", "active", "suspended", "deleted"],
+            "example": "active"
+          },
+          "email": { "type": "string", "example": "aarav@example.com" },
+          "phone": { "type": "string", "example": "+919876543210" }
+        },
+        "required": ["id", "displayName", "status"]
+      },
+      "RoleAssignmentDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "barber",
+              "salon_staff",
+              "salon_owner",
+              "platform_admin",
+              "support_agent"
+            ],
+            "example": "salon_owner"
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["platform", "store"],
+            "example": "store"
+          },
+          "storeId": {
+            "type": "string",
+            "example": "665f18c8b9ad92731c05e102",
+            "description": "Required when scope is store."
+          }
+        },
+        "required": ["role", "scope"]
+      },
+      "BranchSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "665f18c8b9ad92731c05e102" },
+          "name": { "type": "string", "example": "SnipBook Bandra" }
+        },
+        "required": ["id", "name"]
+      },
+      "TokenPairDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "Short-lived bearer token."
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "Rotating opaque refresh token."
+          },
+          "accessTokenExpiresAt": { "type": "string", "format": "date-time" },
+          "refreshTokenExpiresAt": { "type": "string", "format": "date-time" }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "accessTokenExpiresAt",
+          "refreshTokenExpiresAt"
+        ]
+      },
+      "AuthSessionDto": {
+        "type": "object",
+        "properties": {
+          "user": { "$ref": "#/components/schemas/UserSummaryDto" },
+          "availableRoles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "barber",
+                "salon_staff",
+                "salon_owner",
+                "platform_admin",
+                "support_agent"
+              ]
+            }
+          },
+          "roleAssignments": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RoleAssignmentDto" }
+          },
+          "availableBranches": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/BranchSummaryDto" }
+          },
+          "tokens": { "$ref": "#/components/schemas/TokenPairDto" }
+        },
+        "required": [
+          "user",
+          "availableRoles",
+          "roleAssignments",
+          "availableBranches",
+          "tokens"
+        ]
+      },
+      "OtpSessionRequestDto": {
+        "type": "object",
+        "properties": {
+          "verificationToken": { "type": "string", "writeOnly": true },
+          "deviceId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["verificationToken", "deviceId"]
+      },
+      "RefreshSessionRequestDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": { "type": "string", "writeOnly": true },
+          "deviceId": { "type": "string", "format": "uuid" }
+        },
+        "required": ["refreshToken", "deviceId"]
+      },
+      "LogoutRequestDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": { "type": "string", "writeOnly": true },
+          "allSessions": { "type": "boolean", "default": false }
+        },
+        "required": ["refreshToken"]
+      },
+      "SessionMetadataDto": {
+        "type": "object",
+        "properties": {
+          "user": { "$ref": "#/components/schemas/UserSummaryDto" },
+          "availableRoles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "customer",
+                "barber",
+                "salon_staff",
+                "salon_owner",
+                "platform_admin",
+                "support_agent"
+              ]
+            }
+          },
+          "roleAssignments": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RoleAssignmentDto" }
+          },
+          "availableBranches": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/BranchSummaryDto" }
+          }
+        },
+        "required": [
+          "user",
+          "availableRoles",
+          "roleAssignments",
+          "availableBranches"
+        ]
+      },
+      "ForgotPasswordRequestDto": {
+        "type": "object",
+        "properties": {
+          "identity": { "$ref": "#/components/schemas/IdentityDto" }
+        },
+        "required": ["identity"]
+      },
+      "ResetPasswordRequestDto": {
+        "type": "object",
+        "properties": {
+          "resetToken": { "type": "string", "writeOnly": true },
+          "newPassword": {
+            "type": "string",
+            "minLength": 10,
+            "writeOnly": true
+          }
+        },
+        "required": ["resetToken", "newPassword"]
+      },
+      "OwnerOnboardingRequestDto": {
+        "type": "object",
+        "properties": {
+          "legalName": {
+            "type": "string",
+            "example": "Ritual Grooming Private Limited"
+          },
+          "contactName": { "type": "string", "example": "Meera Patel" },
+          "email": { "type": "string", "example": "meera@example.com" },
+          "phone": { "type": "string", "example": "+919876543210" },
+          "proposedStoreName": {
+            "type": "string",
+            "example": "Ritual Grooming Studio"
+          },
+          "city": { "type": "string", "example": "Mumbai" }
+        },
+        "required": [
+          "legalName",
+          "contactName",
+          "email",
+          "phone",
+          "proposedStoreName",
+          "city"
+        ]
+      },
+      "OwnerOnboardingReceiptDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "665f18c8b9ad92731c05e103" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected"],
+            "example": "pending"
+          },
+          "submittedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "status", "submittedAt"]
+      },
+      "StoreLocationDto": {
+        "type": "object",
+        "properties": {
+          "addressLine": { "type": "string" },
+          "area": { "type": "string" },
+          "city": { "type": "string" },
+          "state": { "type": "string" },
+          "postalCode": { "type": "string" },
+          "latitude": { "type": "number" },
+          "longitude": { "type": "number" }
+        },
+        "required": [
+          "addressLine",
+          "area",
+          "city",
+          "state",
+          "postalCode",
+          "latitude",
+          "longitude"
+        ]
+      },
+      "StoreSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "rating": { "type": "number" },
+          "reviewCount": { "type": "number" },
+          "startingPrice": { "type": "number" },
+          "currency": { "type": "string" },
+          "location": { "$ref": "#/components/schemas/StoreLocationDto" },
+          "distanceKm": { "type": "number" },
+          "heroImageUrl": { "type": "string" },
+          "isOpen": { "type": "boolean" }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "description",
+          "categories",
+          "rating",
+          "reviewCount",
+          "startingPrice",
+          "currency",
+          "location",
+          "isOpen"
+        ]
+      },
+      "StorePageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/StoreSummaryDto" }
+          },
+          "page": { "type": "number" },
+          "limit": { "type": "number" },
+          "total": { "type": "number" },
+          "hasNextPage": { "type": "boolean" }
+        },
+        "required": ["items", "page", "limit", "total", "hasNextPage"]
+      },
+      "ServiceDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "durationMinutes": { "type": "number" },
+          "price": { "type": "number" },
+          "currency": { "type": "string" }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "category",
+          "durationMinutes",
+          "price",
+          "currency"
+        ]
+      },
+      "BarberDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "title": { "type": "string" },
+          "bio": { "type": "string" },
+          "specialties": { "type": "array", "items": { "type": "string" } },
+          "rating": { "type": "number" },
+          "reviewCount": { "type": "number" },
+          "avatarUrl": { "type": "string" }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "title",
+          "bio",
+          "specialties",
+          "rating",
+          "reviewCount"
+        ]
+      },
+      "StoreDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "rating": { "type": "number" },
+          "reviewCount": { "type": "number" },
+          "startingPrice": { "type": "number" },
+          "currency": { "type": "string" },
+          "location": { "$ref": "#/components/schemas/StoreLocationDto" },
+          "distanceKm": { "type": "number" },
+          "heroImageUrl": { "type": "string" },
+          "isOpen": { "type": "boolean" },
+          "amenities": { "type": "array", "items": { "type": "string" } },
+          "openingHours": { "type": "array", "items": { "type": "string" } },
+          "services": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ServiceDto" }
+          },
+          "barbers": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/BarberDto" }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "description",
+          "categories",
+          "rating",
+          "reviewCount",
+          "startingPrice",
+          "currency",
+          "location",
+          "isOpen",
+          "amenities",
+          "openingHours",
+          "services",
+          "barbers"
+        ]
+      },
+      "AvailabilitySlotDto": {
+        "type": "object",
+        "properties": {
+          "startAt": {
+            "type": "string",
+            "example": "2026-07-08T04:30:00.000Z"
+          },
+          "endAt": { "type": "string", "example": "2026-07-08T05:15:00.000Z" },
+          "localStartTime": { "type": "string", "example": "10:00" },
+          "localEndTime": { "type": "string", "example": "10:45" },
+          "available": { "type": "boolean", "example": true }
+        },
+        "required": [
+          "startAt",
+          "endAt",
+          "localStartTime",
+          "localEndTime",
+          "available"
+        ]
+      },
+      "AvailabilityDayDto": {
+        "type": "object",
+        "properties": {
+          "storeId": { "type": "string" },
+          "serviceId": { "type": "string" },
+          "barberId": { "type": "string" },
+          "date": { "type": "string", "example": "2026-07-08" },
+          "timeZone": { "type": "string", "example": "Asia/Kolkata" },
+          "serviceDurationMinutes": { "type": "number", "example": 45 },
+          "minimumLeadTimeMinutes": { "type": "number", "example": 180 },
+          "slots": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AvailabilitySlotDto" }
+          }
+        },
+        "required": [
+          "storeId",
+          "serviceId",
+          "barberId",
+          "date",
+          "timeZone",
+          "serviceDurationMinutes",
+          "minimumLeadTimeMinutes",
+          "slots"
+        ]
+      },
+      "BookingDto": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "customerId": { "type": "string" },
+          "storeId": { "type": "string" },
+          "storeName": { "type": "string" },
+          "serviceId": { "type": "string" },
+          "serviceName": { "type": "string" },
+          "barberId": { "type": "string" },
+          "barberName": { "type": "string" },
+          "startsAt": { "type": "string" },
+          "endsAt": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_salon_approval",
+              "confirmed",
+              "rejected",
+              "cancelled"
+            ]
+          },
+          "paymentPreference": {
+            "type": "string",
+            "enum": ["pay_at_salon", "deposit", "full_payment"]
+          },
+          "notes": { "type": "string" },
+          "rejectedReason": { "type": "string" },
+          "cancelledReason": { "type": "string" },
+          "refundPolicy": {
+            "type": "string",
+            "description": "Current placeholder refund policy until payments are implemented."
+          },
+          "amount": { "type": "number" },
+          "currency": { "type": "string" },
+          "createdAt": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "approvedAt": { "type": "string" },
+          "rejectedAt": { "type": "string" },
+          "cancelledAt": { "type": "string" }
+        },
+        "required": [
+          "id",
+          "customerId",
+          "storeId",
+          "serviceId",
+          "barberId",
+          "startsAt",
+          "endsAt",
+          "status",
+          "paymentPreference",
+          "amount",
+          "currency",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CreateBookingDto": {
+        "type": "object",
+        "properties": {
+          "storeIdOrSlug": { "type": "string" },
+          "serviceId": { "type": "string" },
+          "barberId": { "type": "string" },
+          "startsAt": { "type": "string" },
+          "endsAt": { "type": "string" },
+          "notes": { "type": "string", "maxLength": 500 },
+          "paymentPreference": {
+            "type": "string",
+            "enum": ["pay_at_salon", "deposit", "full_payment"]
+          }
+        },
+        "required": [
+          "storeIdOrSlug",
+          "serviceId",
+          "barberId",
+          "startsAt",
+          "endsAt",
+          "paymentPreference"
+        ]
+      },
+      "RejectBookingDto": {
+        "type": "object",
+        "properties": { "reason": { "type": "string", "maxLength": 300 } }
+      },
+      "CancelBookingDto": {
+        "type": "object",
+        "properties": { "reason": { "type": "string", "maxLength": 300 } }
+      }
+    }
   }
 }

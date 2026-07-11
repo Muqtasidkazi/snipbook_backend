@@ -2,23 +2,18 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { format } from 'prettier';
+import './openapi-environment';
 import { AppModule } from '../src/app.module';
 import type { AppEnvironment } from '../src/config/environment';
+import { createOpenApiDocument } from '../src/openapi/openapi-document';
 
 async function generateOpenApi(): Promise<void> {
   const app = await NestFactory.create(AppModule, { logger: false });
   const config = app.get(ConfigService<AppEnvironment, true>);
   app.setGlobalPrefix(config.get('API_PREFIX', { infer: true }));
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('SnipBook API')
-    .setDescription('Versioned API contract for the SnipBook platform.')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  const document = createOpenApiDocument(app);
   const outputDirectory = join(process.cwd(), 'docs', 'api');
 
   await mkdir(outputDirectory, { recursive: true });

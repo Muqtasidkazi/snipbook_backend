@@ -17,13 +17,39 @@ blueprint leaves a product decision open.
 
 ## Current state and scope
 
-- The backend foundation is complete; no business-feature phase has started.
+- The backend foundation, identity/authentication slice, customer discovery
+  slice, and Slice 3 read-only availability foundation are implemented.
 - Implemented: NestJS bootstrap, validated configuration, Mongoose connection,
   liveness/readiness endpoints, Swagger/OpenAPI, structured logging, request
   IDs, response envelopes, normalized errors, validation, throttling, security
   headers, tests, CI, and optional local MongoDB Compose configuration.
-- Not implemented: authentication, users, roles, permissions, OTP, stores,
-  barbers, services, availability, bookings, payments, notifications, support,
+- Identity implemented: six canonical roles, scoped sessions, MongoDB schemas
+  and indexes, role/permission seeding, customer registration, password and OTP
+  sessions, rotating refresh tokens, logout, current-session hydration, password
+  recovery, owner-onboarding requests, access guards, stable errors, and Swagger.
+  OTP delivery is a mock/fixed-code development adapter, not a production
+  messaging integration.
+- Marketplace discovery implemented: public salon listing, city/area/text/rating
+  and nearby filtering, salon details, services, barber profiles, geospatial
+  indexes, deterministic development seeds, tests, and Swagger contracts.
+- Slice 2 discovery includes store-scoped barber-detail lookup and canonical
+  category keys consumed by the customer frontend.
+- Availability implemented: barber schedule collection and indexes, timezone-aware
+  slot generation, service-duration validation, three-hour lead time, 30-day
+  horizon, development schedule seeds, tests, and Swagger contract.
+- Booking request creation is implemented with authenticated customers, required
+  idempotency keys, server-owned price/duration validation, transactional 15-minute
+  slot claims, notes/payment preference capture, customer booking lists, and
+  pending salon approval status.
+- Booking approval/rejection endpoints are implemented. Approval moves pending
+  requests to `confirmed`; rejection moves them to `rejected` and releases slot
+  claims. Strict store-scoped owner/barber authorization remains deferred until
+  salon ownership and staff assignments are modelled.
+- Customer cancellation is implemented for own pending/confirmed bookings until
+  10 minutes before appointment start. Cancellation releases slot claims and
+  records a `full_refund` placeholder policy until payments exist.
+- Not implemented: production SMS/email delivery, owner-request review/admin
+  APIs, store-scoped salon approval authorization, booking rescheduling, payments, notifications, support,
   media, Redis, BullMQ, WebSockets, or provider integrations.
 - Do not silently begin a new delivery phase. Confirm its requirements and
   produce or follow an approved vertical-slice plan first.
@@ -35,6 +61,9 @@ blueprint leaves a product decision open.
 - Copy `.env.example` to `.env`; never commit `.env` or credentials.
 - Use `pnpm start:dev` for development. MongoDB can run through
   `docker compose up -d mongodb` or MongoDB Atlas.
+- The HTTP server binds explicitly to `0.0.0.0` so Expo Go devices on the same
+  private LAN can reach port 3000. Windows Firewall must allow inbound TCP 3000
+  on the Private profile.
 - Before handing off meaningful changes, run:
   - `pnpm format:check`
   - `pnpm lint`
@@ -68,6 +97,15 @@ Planned domain groups are documented in
 `docs/architecture/backend-modules.md`. Create a feature module only when its
 vertical slice begins; do not generate empty controllers and schemas merely to
 mirror the future tree.
+
+Identity decisions live in `docs/architecture/adr/0001-identity-and-rbac-baseline.md`.
+Canonical identity contracts live under `src/modules/identity/contracts` and
+must remain aligned with `docs/api/frontend-identity-handoff.md`.
+Marketplace discovery behavior is documented in
+`docs/api/marketplace-discovery.md`.
+Booking availability behavior is documented in
+`docs/api/booking-availability.md`.
+Booking request behavior is documented in `docs/api/booking-requests.md`.
 
 ## API and contract rules
 

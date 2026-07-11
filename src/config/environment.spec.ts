@@ -27,4 +27,10 @@ describe('validateEnvironment', () => {
       'Invalid environment',
     );
   });
+
+  it('rejects fixed OTP codes in production', () => {
+    expect(() =>
+      validateEnvironment({ NODE_ENV: 'production', OTP_FIXED_CODE: '123456' }),
+    ).toThrow('OTP_FIXED_CODE is forbidden in production');
+  });
 });

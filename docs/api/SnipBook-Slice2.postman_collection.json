@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "SnipBook Slice 2 Discovery",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://192.168.0.108:3000/api/v1" },
+    { "key": "storeSlug", "value": "the-grooming-lab-bandra" },
+    { "key": "barberId", "value": "replace-from-store-detail" }
+  ],
+  "item": [
+    {
+      "name": "Discover Mumbai stores",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores?city=Mumbai&sort=rating"
+      }
+    },
+    {
+      "name": "Nearby stores",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores?latitude=19.0596&longitude=72.8295&radiusKm=10&sort=distance"
+      }
+    },
+    {
+      "name": "Filter hair category",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores?city=Mumbai&category=hair&minRating=4"
+      }
+    },
+    {
+      "name": "Store details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores/{{storeSlug}}"
+      }
+    },
+    {
+      "name": "Barber details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores/{{storeSlug}}/barbers/{{barberId}}"
+      }
+    },
+    {
+      "name": "Invalid incomplete coordinates",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/marketplace/stores?latitude=19.0596"
+      }
+    }
+  ]
+}
